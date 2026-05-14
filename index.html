@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -214,8 +215,8 @@
         <input type="text" id="generatedLink" readonly />
         <button class="btn-copy" onclick="copyLink()">Copy</button>
       </div>
-      <div class="copied-msg" id="copiedMsg">✓ Copied to clipboard — paste into your email</div>
-      <p class="instructions">Paste this link into your email to the customer. Their name, address and case reference will appear automatically on the form.</p>
+      <div class="copied-msg" id="copiedMsg">✓ Copied — paste into your email and it will appear as "Provide Feedback"</div>
+      <p class="instructions">Paste directly into your email. It will appear as a "Provide Feedback" link rather than a long URL. The customer's name, address and case reference will be pre-loaded on the form automatically.</p>
     </div>
   </div>
 </div>
@@ -241,8 +242,16 @@
   }
 
   function copyLink() {
-    const linkInput = document.getElementById('generatedLink');
-    navigator.clipboard.writeText(linkInput.value).then(() => {
+    const url = document.getElementById('generatedLink').value;
+    const html = `<a href="${url}">Provide Feedback</a>`;
+    const plain = url;
+
+    const item = new ClipboardItem({
+      'text/html': new Blob([html], { type: 'text/html' }),
+      'text/plain': new Blob([plain], { type: 'text/plain' })
+    });
+
+    navigator.clipboard.write([item]).then(() => {
       document.getElementById('copiedMsg').style.display = 'block';
     });
   }
