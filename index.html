@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seima – Generate Feedback Link</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+      max-width: 580px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .header {
+      background: #111;
+      padding: 36px 36px 28px;
+      text-align: center;
+    }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 3rem;
+      letter-spacing: 0.55em;
+      color: #9B7B3C;
+      text-transform: uppercase;
+      padding-left: 0.55em;
+      margin-bottom: 4px;
+    }
+
+    .logo-defender {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.38em;
+      color: #9B7B3C;
+      padding-left: 0.38em;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #fff;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 0.82rem;
+      color: #aaa;
+    }
+
+    .form-body {
+      padding: 32px 36px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #111;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: #333;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: #9B7B3C;
+    }
+
+    .btn-generate {
+      width: 100%;
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+
+    .btn-generate:hover { background: #9B7B3C; }
+
+    .result {
+      display: none;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .result label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .link-box {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .link-box input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: #555;
+      background: #f7f8fa;
+    }
+
+    .btn-copy {
+      background: #9B7B3C;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-copy:hover { background: #7a6030; }
+
+    .copied-msg {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #2e7d32;
+      font-weight: 600;
+    }
+
+    .instructions {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #888;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="logo">Seima</div>
+    <div class="logo-defender">kitchen + laundry + bathroom ware</div>
+    <h1>Customer Feedback Link Generator</h1>
+    <p>Staff use only — enter customer details to create a personalised feedback link</p>
+  </div>
+
+  <div class="form-body">
+    <div class="field">
+      <label for="custName">Customer Name<span style="color:#c0392b"> *</span></label>
+      <input type="text" id="custName" placeholder="e.g. John Smith" />
+    </div>
+
+    <div class="field">
+      <label for="siteAddress">Site Address<span style="color:#c0392b"> *</span></label>
+      <input type="text" id="siteAddress" placeholder="e.g. 123 Main Street, Sydney NSW 2000" />
+    </div>
+
+    <div class="field">
+      <label for="caseRef">Case Reference Number<span style="color:#c0392b"> *</span></label>
+      <input type="text" id="caseRef" placeholder="e.g. CASE-2024-001" />
+    </div>
+
+    <button class="btn-generate" onclick="generateLink()">Generate Link</button>
+
+    <div class="result" id="result">
+      <label>Personalised Feedback Link</label>
+      <div class="link-box">
+        <input type="text" id="generatedLink" readonly />
+        <button class="btn-copy" onclick="copyLink()">Copy</button>
+      </div>
+      <div class="copied-msg" id="copiedMsg">✓ Copied to clipboard — paste into your email</div>
+      <p class="instructions">Paste this link into your email to the customer. Their name, address and case reference will appear automatically on the form.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function generateLink() {
+    const name = document.getElementById('custName').value.trim();
+    const address = document.getElementById('siteAddress').value.trim();
+    const ref = document.getElementById('caseRef').value.trim();
+
+    if (!name || !address || !ref) {
+      alert('Please fill in all three fields before generating a link.');
+      return;
+    }
+
+    const base = window.location.href.replace('index.html', '').replace(/\/$/, '');
+    const params = new URLSearchParams({ name, address, ref });
+    const link = `${base}/feedback.html?${params.toString()}`;
+
+    document.getElementById('generatedLink').value = link;
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('copiedMsg').style.display = 'none';
+  }
+
+  function copyLink() {
+    const linkInput = document.getElementById('generatedLink');
+    navigator.clipboard.writeText(linkInput.value).then(() => {
+      document.getElementById('copiedMsg').style.display = 'block';
+    });
+  }
+</script>
+</body>
+</html>
